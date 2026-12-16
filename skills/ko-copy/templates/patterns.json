@@ -1,0 +1,363 @@
+{
+ "version": 1,
+ "approved": "판 1 · YYYY-MM-DD",
+ "scopes": {
+  "general": [
+   "src/**",
+   "app/**"
+  ]
+ },
+ "skip_paths": [
+  "**/*.test.*",
+  "**/*.spec.*"
+ ],
+ "sources": [
+  "douinc/agent-skills ko-natural — MIT, https://github.com/douinc/agent-skills (패턴 kn-*)",
+  "kwakseongjae/oh-my-design hangul — MIT, https://github.com/kwakseongjae/oh-my-design (패턴 hg-*)"
+ ],
+ "patterns": [
+  {
+   "id": "kn-t03",
+   "severity": "error",
+   "scope": "general",
+   "regex": "(?:는 데|함에) 있어(?:서)?(?:는|의)?(?=[ ,])",
+   "replace": "'~할 때', '~하려면'으로 교체: '개발함에 있어 고려할 점' → '개발할 때 고려할 점'",
+   "pass": [
+    "카드가 저장함에 있어요",
+    "매장이 강남역 근처에 있어서 찾기 쉬워요"
+   ],
+   "fail": [
+    "개발함에 있어서 고려할 점",
+    "운영하는 데 있어 필요한 것"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) T03 — '~하는 데 있어/~함에 있어'(일본어투 において)"
+  },
+  {
+   "id": "kn-t05",
+   "severity": "warn",
+   "scope": "general",
+   "regex": "에 의(?:해서?|하여|한)(?=[\\s,])",
+   "replace": "능동문으로 전환: '팀에 의해 개발되었다' → '팀이 개발했다'",
+   "pass": [
+    "보도에 의하면 내일 발표한다",
+    "팀이 개발했다"
+   ],
+   "fail": [
+    "팀에 의해 개발되었다",
+    "사용자에 의한 변경",
+    "법에 의하여 보호된다"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) T05 — '~에 의해' 피동(by 직역)"
+  },
+  {
+   "id": "kn-t06",
+   "severity": "error",
+   "scope": "general",
+   "regex": "(?:보여|되어|쓰여|불려|믿겨|잊혀|담겨|모아|읽혀|나뉘어|짜여|놓여|쌓여|열려|닫혀|잡혀|바뀌어)(?:지|진|져|집|짐)",
+   "replace": "단일 피동 또는 능동: '보여진다' → '보인다', '되어진다' → '된다'",
+   "pass": [
+    "만들어진 기능",
+    "주어진 시간",
+    "이루어진다",
+    "알려진 문제"
+   ],
+   "fail": [
+    "화면에 보여지는 값",
+    "화면에 보여진다",
+    "개발되어진 기능",
+    "잘 쓰여진 글",
+    "보여져서",
+    "세 단계로 나뉘어진다",
+    "문이 열려지고"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) T06 — 이중피동"
+  },
+  {
+   "id": "kn-t08",
+   "severity": "error",
+   "scope": "general",
+   "regex": "것[을이] 가능하게|하는 것이 가능",
+   "replace": "동사를 바로 쓴다: '검색하는 것을 가능하게 한다' → '검색해 준다'. '~할 수 있게 한다'도 enable 직역에 가까우니 남발하지 않는다",
+   "pass": [
+    "검색해 준다"
+   ],
+   "fail": [
+    "검색하는 것을 가능하게 한다",
+    "저장하는 것이 가능합니다"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) T08 — '~하는 것을 가능하게 하다'(enable 직역)"
+  },
+  {
+   "id": "kn-t09",
+   "severity": "error",
+   "scope": "general",
+   "regex": "(?:의미|중요성|특징|장점|효과|가치)[를을] (?:가지|가진|가집|가져|갖)",
+   "replace": "'~이/가 있다': '의미를 가진다' → '의미가 있다'",
+   "pass": [
+    "큰 의미가 있다"
+   ],
+   "fail": [
+    "큰 의미를 가진다",
+    "큰 의미를 가집니다",
+    "의미를 가져요",
+    "장점을 갖는다"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) T09 — '~을 가지다'(have 직역)"
+  },
+  {
+   "id": "kn-t12",
+   "severity": "warn",
+   "scope": "general",
+   "regex": "(?:검토|분석|개선|논의|테스트|개발|작업|확인|점검|조사|업데이트|배포|설치|수정|검증|평가)[를을] (?:진행|수행|실시)(?:하|해|한|할|합|했)",
+   "replace": "동사로 직접: '검토를 진행한다' → '검토한다'",
+   "pass": [
+    "회의를 진행했습니다",
+    "검토했습니다"
+   ],
+   "fail": [
+    "검토를 진행했습니다",
+    "분석을 수행한다",
+    "분석을 수행합니다",
+    "업데이트를 진행합니다"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) T12 — 명사+진행/수행 (동사의 명사화)"
+  },
+  {
+   "id": "kn-t13",
+   "severity": "error",
+   "scope": "general",
+   "regex": "[을를] 필요로 (?:하|해|한|할|합|했)",
+   "replace": "'~이/가 필요하다'",
+   "pass": [
+    "시간이 많이 필요하다"
+   ],
+   "fail": [
+    "많은 시간을 필요로 한다",
+    "시간을 필요로 합니다",
+    "시간을 필요로 하는"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) T13 — '~을 필요로 하다'(require 직역)"
+  },
+  {
+   "id": "kn-t17",
+   "severity": "warn",
+   "scope": "general",
+   "regex": "(?:에서|으로|로부터|에게서)의 ",
+   "replace": "'서울에서의 생활' → '서울 생활', '서울에서 지내는 일'",
+   "pass": [
+    "서울 생활",
+    "도로의 상태"
+   ],
+   "fail": [
+    "서울에서의 생활",
+    "앱으로의 이동"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) T17 — 이중 조사 '~에서의/으로의'(일본어·영어 직역)"
+  },
+  {
+   "id": "kn-g08",
+   "severity": "error",
+   "scope": "general",
+   "regex": "도움이 (?:되|돼|됐)[가-힣]*\\s+(?:바랍니다|바라요|바라며|좋겠습니다|좋겠어요|합니다)",
+   "replace": "삭제",
+   "pass": [
+    "도움이 되는 정보입니다",
+    "큰 도움이 됐어요"
+   ],
+   "fail": [
+    "본 메일이 도움이 되었기를 바랍니다",
+    "도움이 되셨길 바랍니다",
+    "도움이 되셨으면 좋겠습니다",
+    "도움이 되길 바랍니다",
+    "도움이 됐으면 좋겠어요"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) G08 — 어시스턴트 상투 결구"
+  },
+  {
+   "id": "kn-g17",
+   "severity": "warn",
+   "scope": "general",
+   "regex": "(?:안내|말씀|공지)(?:드리|해 드리)고자 (?:합니다|하오니|하며)",
+   "replace": "사실을 바로 말한다: '연기되었음을 안내드리고자 합니다' → '연기됩니다'",
+   "pass": [
+    "일정이 연기됩니다"
+   ],
+   "fail": [
+    "연기되었음을 안내드리고자 합니다",
+    "변경 사항을 말씀드리고자 합니다"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) G17 — '안내드리고자 합니다' 돌려 말하기"
+  },
+  {
+   "id": "kn-g18",
+   "severity": "warn",
+   "scope": "general",
+   "regex": "내부 사정|부득이하게|불가피하게",
+   "replace": "사유를 아는 경우에만 구체적으로 쓴다. 모르면 지어내지도 지우지도 말고 그대로 둔 채 사용자에게 묻는다([사유 확인 필요])",
+   "pass": [
+    "검색 속도 문제로 연기됩니다"
+   ],
+   "fail": [
+    "내부 사정으로 연기됩니다",
+    "부득이하게 지연되었습니다"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) G18 — 막연한 사유 표현"
+  },
+  {
+   "id": "kn-g19",
+   "severity": "warn",
+   "scope": "general",
+   "regex": "는 것이 (?:중요|필요|좋|바람직)(?:합니다|해요|하다|습니다)",
+   "replace": "무엇을 하라는지 바로: '백업하는 것이 중요합니다' → '백업해 두세요'",
+   "pass": [
+    "백업해 두세요"
+   ],
+   "fail": [
+    "백업하는 것이 중요합니다",
+    "미리 확인하는 것이 좋습니다"
+   ],
+   "source": "douinc/agent-skills ko-natural (MIT) G19 — '~하는 것이 중요합니다' 상투 권고"
+  },
+  {
+   "id": "hg-doeyo",
+   "severity": "error",
+   "scope": "general",
+   "regex": "되요",
+   "replace": "'되요' → '돼요'(되어요)",
+   "pass": [
+    "돼요",
+    "되었어요"
+   ],
+   "fail": [
+    "저장되요"
+   ],
+   "source": "kwakseongjae/oh-my-design hangul (MIT) HW-1"
+  },
+  {
+   "id": "hg-dwaess",
+   "severity": "error",
+   "scope": "general",
+   "regex": "됬",
+   "replace": "'됬' → '됐'(되었)",
+   "pass": [
+    "됐습니다"
+   ],
+   "fail": [
+    "변경됬습니다"
+   ],
+   "source": "kwakseongjae/oh-my-design hangul (MIT) HW-1"
+  },
+  {
+   "id": "hg-doeseo",
+   "severity": "error",
+   "scope": "general",
+   "regex": "되서(?!다)",
+   "replace": "'되서' → '돼서'(되어서)",
+   "pass": [
+    "돼서",
+    "되서다"
+   ],
+   "fail": [
+    "저장되서"
+   ],
+   "source": "kwakseongjae/oh-my-design hangul (MIT) HW-1"
+  },
+  {
+   "id": "hg-myeochil",
+   "severity": "error",
+   "scope": "general",
+   "regex": "몇\\s?일(?=$|[^가-힣]|[은을이에도만째차간동])",
+   "replace": "'몇 일' → '며칠'",
+   "pass": [
+    "며칠",
+    "며칠간"
+   ],
+   "fail": [
+    "몇 일 뒤",
+    "몇일"
+   ],
+   "source": "kwakseongjae/oh-my-design hangul (MIT) HW-1"
+  },
+  {
+   "id": "hg-lkke",
+   "severity": "error",
+   "scope": "general",
+   "regex": "(?:할|될|줄|갈|볼|올|드릴|알|쓸|만들)께(?=요|$|[.!?~,\\s])",
+   "replace": "'-ㄹ께' → '-ㄹ게'",
+   "pass": [
+    "회원들께 알려요",
+    "확인할게요"
+   ],
+   "fail": [
+    "확인할께요",
+    "보내 드릴께요"
+   ],
+   "source": "kwakseongjae/oh-my-design hangul (MIT) HW-1"
+  },
+  {
+   "id": "hg-loanword",
+   "severity": "error",
+   "scope": "general",
+   "regex": "(?<![가-힣A-Za-z0-9])(?:메세지|컨텐츠|어플리케이션|셋팅|비지니스|메뉴얼|마켓팅|패널티|싸이트|타겟|스케쥴|레포트|데이타|프리젠테이션|엑세스|디렉토리|멤버쉽|버젼|리더쉽|워크샵|플랫홈)",
+   "replace": "외래어 표기: 메세지→메시지 · 컨텐츠→콘텐츠 · 어플리케이션→애플리케이션 · 셋팅→세팅 · 비지니스→비즈니스 · 메뉴얼→매뉴얼 · 마켓팅→마케팅 · 패널티→페널티 · 싸이트→사이트 · 타겟→타깃 · 스케쥴→스케줄 · 레포트→리포트 · 데이타→데이터 · 프리젠테이션→프레젠테이션 · 엑세스→액세스 · 디렉토리→디렉터리 · 멤버쉽→멤버십 · 버젼→버전 · 리더쉽→리더십 · 워크샵→워크숍 · 플랫홈→플랫폼",
+   "pass": [
+    "메시지",
+    "콘텐츠",
+    "멤버십",
+    "데이터"
+   ],
+   "fail": [
+    "메세지를 보냈습니다",
+    "멤버쉽 해지",
+    "데이타 저장"
+   ],
+   "source": "kwakseongjae/oh-my-design hangul (MIT) HW-1(표준국어대사전 표제어)"
+  },
+  {
+   "id": "hg-su-spacing",
+   "severity": "warn",
+   "scope": "general",
+   "regex": "[갈갤걀걜걸겔결곌골괄괠괼굘굴궐궬귈귤글긜길깔깰꺌꺨껄껠껼꼘꼴꽐꽬꾈꾤꿀꿜꿸뀔뀰끌끨낄날낼냘냴널넬녈녤놀놜놸뇔뇰눌눨뉄뉠뉼늘늴닐달댈댤덀덜델뎔뎰돌돨됄될됼둘둴뒐뒬듈들딀딜딸땔땰떌떨뗄뗠뗼똘똴뙐뙬뚈뚤뛀뛜뛸뜔뜰띌띨랄랠랼럘럴렐렬롈롤뢀뢜뢸룔룰뤌뤨륄률를릘릴말맬먈먤멀멜멸몔몰뫌뫨묄묠물뭘뭴뮐뮬믈믤밀발밸뱔뱰벌벨별볠볼봘봴뵐뵬불붤뷀뷜뷸블븰빌빨뺄뺠뺼뻘뻴뼐뼬뽈뽤뾀뾜뾸뿔뿰쀌쀨쁄쁠쁼삘살샐샬섈설셀셜셸솔솰쇌쇨숄술숼쉘쉴슐슬싈실쌀쌜쌸썔썰쎌쎨쏄쏠쏼쐘쐴쑐쑬쒈쒤쓀쓜쓸씔씰알앨얄얠얼엘열옐올왈왤욀욜울월웰윌율을읠일잘잴쟐쟬절젤졀졜졸좔좰죌죨줄줠줼쥘쥴즐즬질짤쨀쨜쨸쩔쩰쪌쪨쫄쫠쫼쬘쬴쭐쭬쮈쮤쯀쯜쯸찔찰챌챨첄철첼쳘쳴촐촬쵈쵤춀출춸췔췰츌츨칄칠칼캘캴컐컬켈켤콀콜콸쾔쾰쿌쿨퀄퀠퀼큘클킐킬탈탤턀턜털텔텰톌톨퇄퇠퇼툘툴퉐퉬튈튤틀틜틸팔팰퍌퍨펄펠펼폘폴퐐퐬푈푤풀풜풸퓔퓰플픨필할핼햘햴헐헬혈혤홀활홸횔횰훌훨휄휠휼흘흴힐]수 ?(?:있|없)",
+   "replace": "'-ㄹ수 있/없' → '-ㄹ 수 있/없'(의존명사 수)",
+   "pass": [
+    "변경할 수 없습니다",
+    "수수료"
+   ],
+   "fail": [
+    "변경할수 없습니다",
+    "저장할수있어요"
+   ],
+   "source": "kwakseongjae/oh-my-design hangul (MIT) HW-2"
+  },
+  {
+   "id": "hg-jung-copula",
+   "severity": "warn",
+   "scope": "general",
+   "regex": "중\\s+(?:입니다|입니까|이에요|인가요)",
+   "replace": "'중 입니다' → '중입니다'",
+   "pass": [
+    "처리 중입니다"
+   ],
+   "fail": [
+    "처리 중 입니다"
+   ],
+   "source": "kwakseongjae/oh-my-design hangul (MIT) HW-2"
+  },
+  {
+   "id": "hg-jung-spacing",
+   "severity": "warn",
+   "scope": "general",
+   "regex": "(?:진행|작업|처리|배송|준비|검토|운영|사용|이용|접속|점검|상담|충전|다운로드|업로드|설치|로딩|저장|결제|연결|발송)중(?=$|[^가-힣]|[이입인에])",
+   "replace": "'처리중' → '처리 중'(의존명사 중)",
+   "pass": [
+    "처리 중입니다",
+    "사용중지"
+   ],
+   "fail": [
+    "처리중입니다",
+    "결제중"
+   ],
+   "source": "kwakseongjae/oh-my-design hangul (MIT) HW-2"
+  }
+ ]
+}

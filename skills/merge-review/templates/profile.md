@@ -1,0 +1,47 @@
+---
+profile_version: 1
+repo: <owner>/<repo>
+canon:                                   # 경로 · 절만. 내용은 옮기지 않는다. 경로는 REPO_ROOT 기준
+  entry:
+    - AGENTS.md                          # 또는 CLAUDE.md — 저장소 규칙의 입구
+    - CONTRIBUTING.md                    # 커밋 · PR 제목 형식(log.txt 대조)
+  review_items: "docs/<검증 문서>.md#<절>"   # 체커가 아니라 리뷰가 판정하는 항목(없으면 지운다)
+  by_path:                               # 바뀐 파일 glob → 더 읽을 정본
+    "src/server/**": [docs/backend.md]
+    "src/**/*.tsx": [docs/frontend.md, docs/design-system.md]
+  adr_dir: docs/adr/
+  specs_dir: docs/specs/
+  locate: []                             # 바뀐 영역의 결정 기록 · 인계 문서를 찾는 색인 파일
+local_rules: <REPO_ROOT 밖 개인 규칙 파일 절대경로, 없으면 지운다>
+memory_dir: <에이전트 메모리 폴더 절대경로, 없으면 지운다>
+owner_standards: []                      # memory_dir 안 파일 이름 — 소유자의 리뷰 선호
+main_agent_notes: []                     # 주 에이전트만 읽는 실행 메모(리뷰어에게 넘기지 않는다)
+legacy:
+  path: <옛 구현 저장소 경로, 없으면 legacy 칸을 지운다>
+  role: behavior-only                    # 동작만 참고, UI 복사 금지, 차이는 질문
+gates:
+  source: "docs/<검증 문서>.md#<명령 표 절>"   # 명령 문자열은 실행 직전에 이 표에서 읽는다
+  allow: []                              # 그 표의 행 이름 가운데 DB · 배포 · 공유 자원을 건드리지 않는다고 확인한 것만
+  local_form:
+    run: "<패키지 매니저> -C <REPO_ROOT> <script>"
+    single_test: "<테스트 파일 하나만 돌리는 모양>"
+  deny: []                               # 어떤 이유로도 돌리지 않을 명령(문장으로)
+  stop_if_log_head: "<root 스크립트가 돈 것을 알리는 로그 첫 줄>"
+high_risk: []                            # 돈 · 인증 · 데이터 · 마이그레이션 · 배포 설정 경로 glob
+copy:
+  rules: []                              # 문구 규칙 파일(path#절) — ko-copy 기준을 쓰면 그 rules.md 절대경로도
+  references: []                         # 같은 순간의 레퍼런스 색인(ko-copy moments.md 등)
+  client_banned: []                      # 고객 화면에 닿으면 안 되는 낱말
+  client_banned_source: ""
+browser:
+  how: "<로그인된 브라우저로 여는 방법>"
+  never: "결제 · 메일 보내기 · 쓰기 버튼 · 자격 증명 입력"
+  provoke: "첫 쓰기 전에 거절되는 실패만"
+  evidence: "docs/<검증 문서>.md#<화면 증거 절>"
+  env_notes: []
+deploy_facts: ""
+never_read: [".env*", "*.pem", "*.key"]
+report_columns: ""                       # 보고서 확인 결과 칸(정본 절). 없으면 확인함 / 확인 못 함
+---
+메모
+- 값은 경로 · 명령 모양 · 이 기기에만 있는 사실만 적는다. 규칙 문장은 저장소 정본에 두고 `path#절`로 가리킨다.
