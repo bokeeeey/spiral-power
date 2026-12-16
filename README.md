@@ -9,14 +9,14 @@
 
 Agent skills I use every day — they review what AI writes before it ships. Written in Korean.
 
-## 들어 있는 것
+## 들어 있는 스킬
 
 | 이름 | 하는 일 |
 |---|---|
-| `skills/ko-copy` | 한국어 제품 문구를 쓰고 검수한다. 같은 순간의 한국 서비스 레퍼런스 → 프로젝트 기준(원칙 체크리스트 · 자리별 말투 · 쓰지 않는 말)으로 초안 → 맞춤법 · 번역투 검사기 → 뜻 대조 → 산문이면 윤문 → 승인 표 |
-| `skills/merge-review` | PR · 브랜치를 머지하기 전에 리뷰한다. 읽기 전용 렌즈(적대적 · 동등성 · 문구 · 화면)로 찾고, 비대칭 검증과 과잉 심판을 거쳐 보고서 하나를 낸다 |
-| `skills/adversarial-review` | 결정 · 계획 · 설계안 · 문구를 새 컨텍스트의 리뷰어가 공격하게 하고, 결론을 숨긴 브리프 · 검증자 · 과잉 거르기로 판정(채택 · 수정 · 기각 · 판단 불가)을 낸다 |
-| `agents/review-reader.md` | 두 리뷰 스킬이 쓰는 읽기 전용 리뷰어 정의(opus) |
+| `skills/ko-copy` | 한국어 제품 문구를 쓰고 검수하는 스킬입니다. 같은 상황에서 다른 한국 서비스가 쓴 문구를 먼저 찾아보고 프로젝트 기준에 맞춰 초안을 쓴 뒤 맞춤법과 번역투를 검사합니다. |
+| `skills/merge-review` | PR을 머지하기 전에 리뷰하는 스킬입니다. 리뷰어 여럿이 서로 다른 관점으로 문제를 찾으면 그 문제가 맞는지 따로 확인해 보고서 한 장으로 정리합니다. |
+| `skills/adversarial-review` | 결정이나 계획, 문구를 리뷰어가 반박해 보게 하는 스킬입니다. 리뷰어는 작성자의 결론을 모른 채 반박하며 그 반박이 근거와 맞는지 따로 확인해 채택 · 수정 · 기각을 가립니다. |
+| `agents/review-reader.md` | 두 리뷰 스킬이 함께 쓰는 리뷰어 에이전트로, 파일을 읽기만 하고 고치지 않습니다. |
 
 ## 설치 (Claude Code)
 
@@ -26,23 +26,23 @@ cd spiral-power
 for s in skills/*; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ln -s "$PWD/agents/review-reader.md" ~/.claude/agents/
 ```
-에이전트 정의는 **새 세션**부터 읽힌다.
+에이전트 정의는 새 세션부터 적용됩니다.
 
-## 프로젝트별 기준은 따로 둔다
+## 프로젝트별 기준 두기
 
-스킬 본문은 어느 프로젝트도 가정하지 않는다. 프로젝트마다 기준 · 프로필을 git origin의 `owner-repo` 이름 폴더에 둔다.
+스킬에는 특정 프로젝트의 규칙이 들어 있지 않습니다. 말투 규칙이나 리뷰 설정처럼 프로젝트마다 다른 내용은 git origin의 `owner-repo` 이름으로 만든 폴더에 둡니다.
 
 ```
 ~/.claude/ko-copy/<owner>-<repo>/       rules.md · moments.md · patterns.json   (빈 틀: skills/ko-copy/templates/)
 ~/.claude/merge-review/<owner>-<repo>/  profile.md · declined.md · runs/        (빈 틀: skills/merge-review/templates/)
 ```
-워크트리가 몇 개든 같은 폴더를 쓰고, 다른 프로젝트 맥락과 섞이지 않는다. 이 폴더에는 회사 · 서비스 정보가 쌓이니 공개 저장소에 넣지 말고
-따로(비공개) 관리한다.
+같은 저장소라면 워크트리를 여러 개 만들어도 같은 폴더를 쓰니 다른 프로젝트의 기준과 섞일 일이 없습니다. 이 폴더에는 회사나 서비스 정보가 쌓이므로
+공개 저장소에 올리지 말고 비공개로 관리하세요.
 
-## 빌려 온 것
+## 참고한 것
 
-- ko-copy 템플릿의 `kn-*` 패턴 — douinc/agent-skills (MIT), `hg-*` 패턴 — kwakseongjae/oh-my-design (MIT). [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-- adversarial-review의 장치 — agent-skills doubt-driven-development, chaseai-yt/claudex-loop, raddue/crucible, sangrokjung/claude-forge의 생각을 출처와 함께 다시 썼다.
+- ko-copy 템플릿에 든 맞춤법 · 번역투 패턴 가운데 `kn-*`는 douinc/agent-skills(MIT)에서, `hg-*`는 kwakseongjae/oh-my-design(MIT)에서 가져왔습니다. 라이선스 원문은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다.
+- adversarial-review는 addyosmani/agent-skills의 doubt-driven-development와 chaseai-yt/claudex-loop, raddue/crucible, sangrokjung/claude-forge의 아이디어를 참고해 새로 쓴 것입니다.
 
 ## License
 
