@@ -1,6 +1,8 @@
-# spiral-power (나선력)
+<p align="center"><img src="assets/spiral.svg" alt="spiral-power" width="640"></p>
 
-> 쓸수록 한 바퀴씩 올라가는 Claude Code 스킬 · 에이전트 · 훅. 네 드릴로 하늘을 뚫어라.
+# spiral-power
+
+> 쓰면서 한 바퀴씩 다듬어 가는 Claude Code 스킬 · 에이전트 · 훅.
 
 A personal, growing toolbox of Claude Code skills and agents — written in Korean.
 
