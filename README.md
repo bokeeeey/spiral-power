@@ -1,10 +1,8 @@
-<p align="center"><img src="assets/spiral.svg" alt="spiral-power" width="640"></p>
-
 # spiral-power
 
-> 쓰면서 한 바퀴씩 다듬어 가는 Claude Code 스킬 · 에이전트 · 훅.
+> 제가 매일 실무에서 쓰는 에이전트 스킬입니다. AI가 만든 코드와 글을 사람이 보기 전에 한 번 더 걸러 냅니다.
 
-A personal, growing toolbox of Claude Code skills and agents — written in Korean.
+Agent skills I use every day — a second pass on what AI writes, before a person reads it. Written in Korean.
 
 ## 들어 있는 것
 
@@ -15,7 +13,7 @@ A personal, growing toolbox of Claude Code skills and agents — written in Kore
 | `skills/adversarial-review` | 결정 · 계획 · 설계안 · 문구를 새 컨텍스트의 리뷰어가 공격하게 하고, 결론을 숨긴 브리프 · 검증자 · 과잉 거르기로 판정(채택 · 수정 · 기각 · 판단 불가)을 낸다 |
 | `agents/review-reader.md` | 두 리뷰 스킬이 쓰는 읽기 전용 리뷰어 정의(opus) |
 
-## 설치
+## 설치 (Claude Code)
 
 ```sh
 git clone https://github.com/bokeeeey/spiral-power.git
