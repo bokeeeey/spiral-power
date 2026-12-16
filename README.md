@@ -1,13 +1,13 @@
 # spiral-power
 
-> 제가 매일 실무에서 쓰는 에이전트 스킬입니다. AI가 만든 코드와 글을 사람이 보기 전에 한 번 더 걸러 냅니다.
+> 제가 매일 실무에서 쓰는 에이전트 스킬입니다. AI가 만든 코드와 글을 내보내기 전에 검토합니다.
 
 <p align="center">
   <img src="assets/core-drill.webp" alt="손바닥 위에서 빛나는 작은 드릴" width="480"><br>
   <sub>Image: <i>Tengen Toppa Gurren Lagann</i> © GAINAX · Kazuki Nakashima. 저작권은 각 권리자에게 있습니다.</sub>
 </p>
 
-Agent skills I use every day — a second pass on what AI writes, before a person reads it. Written in Korean.
+Agent skills I use every day — they review what AI writes before it ships. Written in Korean.
 
 ## 들어 있는 것
 
