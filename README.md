@@ -1,22 +1,22 @@
 # spiral-power
 
-> 제가 매일 실무에서 쓰는 에이전트 스킬입니다. AI가 만든 코드와 글을 내보내기 전에 검토합니다.
+> 제가 매일 실무에서 사용하는 에이전트 스킬입니다. AI가 생성한 결과물을 내보내기 전에 검수합니다.
 
 <p align="center">
   <img src="assets/core-drill.webp" alt="손바닥 위에서 빛나는 작은 드릴" width="480"><br>
   <sub>Image: <i>Tengen Toppa Gurren Lagann</i> © GAINAX · Kazuki Nakashima. 저작권은 각 권리자에게 있습니다.</sub>
 </p>
 
-Agent skills I use every day — they review what AI writes before it ships. Written in Korean.
+Agent skills I use every day — they check what AI generates before it ships. Written in Korean.
 
-## 들어 있는 스킬
+## 포함된 스킬
 
-| 이름 | 하는 일 |
+| 이름 | 설명 |
 |---|---|
-| `skills/ko-copy` | 한국어 제품 문구를 쓰고 검수하는 스킬입니다. 같은 상황에서 다른 한국 서비스가 쓴 문구를 먼저 찾아보고 프로젝트 기준에 맞춰 초안을 쓴 뒤 맞춤법과 번역투를 검사합니다. |
-| `skills/merge-review` | PR을 머지하기 전에 리뷰하는 스킬입니다. 리뷰어 여럿이 서로 다른 관점으로 문제를 찾으면 그 문제가 맞는지 따로 확인해 보고서 한 장으로 정리합니다. |
-| `skills/adversarial-review` | 결정이나 계획, 문구를 리뷰어가 반박해 보게 하는 스킬입니다. 리뷰어는 작성자의 결론을 모른 채 반박하며 그 반박이 근거와 맞는지 따로 확인해 채택 · 수정 · 기각을 가립니다. |
-| `agents/review-reader.md` | 두 리뷰 스킬이 함께 쓰는 리뷰어 에이전트로, 파일을 읽기만 하고 고치지 않습니다. |
+| `skills/ko-copy` | AI가 생성한 한국어 문장에서 번역투와 기계적인 표현을 제거하고, 자연스러운 한국어 문장으로 다듬는 스킬입니다. 실제 한국어 서비스의 문구를 먼저 리서치한 뒤 초안을 작성하고, 맞춤법 · 번역투 검사와 의미 대조를 거쳐 검수합니다. |
+| `skills/merge-review` | PR을 머지하기 전에 리뷰하는 스킬입니다. 적대적 검토로 결함을 찾고 AI slop(불필요한 코드 · 과잉 구현)과 드리프트(정본 문서 · 기존 동작과의 불일치)가 발생했는지 점검한 뒤, 각 지적이 타당한지 별도로 검증하여 하나의 보고서로 정리합니다. |
+| `skills/adversarial-review` | 결정 · 계획 · 문구를 리뷰어가 반박하도록 하는 스킬입니다. 리뷰어는 작성자의 결론을 모르는 상태에서 반박하며, 각 주장이 근거와 일치하는지 별도로 검토하여 채택 · 수정 · 기각을 결정합니다. |
+| `agents/review-reader.md` | 두 리뷰 스킬이 공유하는 리뷰어 에이전트로, 파일을 읽기만 하고 수정하지 않습니다. |
 
 ## 설치 (Claude Code)
 
@@ -28,21 +28,21 @@ ln -s "$PWD/agents/review-reader.md" ~/.claude/agents/
 ```
 에이전트 정의는 새 세션부터 적용됩니다.
 
-## 프로젝트별 기준 두기
+## 프로젝트별 설정
 
-스킬에는 특정 프로젝트의 규칙이 들어 있지 않습니다. 말투 규칙이나 리뷰 설정처럼 프로젝트마다 다른 내용은 git origin의 `owner-repo` 이름으로 만든 폴더에 둡니다.
+이 스킬의 구성에는 특정 프로젝트의 규칙이 포함되어 있지 않습니다. 톤앤매너 · 카피 규칙이나 리뷰 설정처럼 프로젝트마다 다른 내용은 git origin의 `owner-repo` 이름으로 폴더를 생성해 관리합니다.
 
 ```
 ~/.claude/ko-copy/<owner>-<repo>/       rules.md · moments.md · patterns.json   (빈 틀: skills/ko-copy/templates/)
 ~/.claude/merge-review/<owner>-<repo>/  profile.md · declined.md · runs/        (빈 틀: skills/merge-review/templates/)
 ```
-같은 저장소라면 워크트리를 여러 개 만들어도 같은 폴더를 쓰니 다른 프로젝트의 기준과 섞일 일이 없습니다. 이 폴더에는 회사나 서비스 정보가 쌓이므로
-공개 저장소에 올리지 말고 비공개로 관리하세요.
+동일한 저장소라면 워크트리를 여러 개 생성해도 동일한 폴더를 사용하므로 다른 프로젝트의 설정과 섞이지 않습니다. 해당 폴더에는 회사 혹은 서비스의 맥락이
+누적되므로, 공개 저장소에 업로드하는 것을 지양하고 비공개로 관리하시길 권장드립니다.
 
-## 참고한 것
+## 참고 자료
 
-- ko-copy 템플릿에 든 맞춤법 · 번역투 패턴 가운데 `kn-*`는 douinc/agent-skills(MIT)에서, `hg-*`는 kwakseongjae/oh-my-design(MIT)에서 가져왔습니다. 라이선스 원문은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다.
-- adversarial-review는 addyosmani/agent-skills의 doubt-driven-development와 chaseai-yt/claudex-loop, raddue/crucible, sangrokjung/claude-forge의 아이디어를 참고해 새로 쓴 것입니다.
+- ko-copy 템플릿에 포함된 맞춤법 · 번역투 패턴 가운데 `kn-*`는 douinc/agent-skills(MIT)에서, `hg-*`는 kwakseongjae/oh-my-design(MIT)에서 가져왔습니다. 라이선스 원문은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다.
+- adversarial-review는 addyosmani/agent-skills의 doubt-driven-development와 chaseai-yt/claudex-loop, raddue/crucible, sangrokjung/claude-forge의 아이디어를 참고하여 새로 작성한 스킬입니다.
 
 ## License
 
