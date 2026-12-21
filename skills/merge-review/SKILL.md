@@ -1,6 +1,6 @@
 ---
 name: merge-review
-description: PR이나 브랜치를 머지하기 전에 리뷰한다. 읽기 전용 리뷰어 렌즈(A 적대적 · B 동등성 · D 문구·화면)로 찾고, 비대칭 검증과 과잉 심판을 거쳐 한국어 보고서 하나(머지 가능 / N개 수정 후 머지 / 보류)를 낸다. 소유자가 "merge-review <PR번호>", "PR 머지 전 리뷰", "머지 리뷰"라고 부를 때만 사용한다. 리뷰 단계는 보고만 하고, 보고서를 낸 뒤 소유자 판단이 필요 없는 지적은 바로 수정하고 재검수한다(§4.4 · §5). PR 댓글 · 머지는 하지 않는다.
+description: PR이나 브랜치를 머지하기 전에 리뷰한다. 읽기 전용 리뷰어 렌즈(A 적대적 · B 동등성 · D 문구·화면)로 찾고, 비대칭 검증과 과잉 심판을 거쳐 한국어 보고서 하나(머지 가능 / N개 수정 후 머지 / 보류)를 낸다. 소유자가 "merge-review <PR번호>", "PR 머지 전 리뷰", "머지 리뷰"라고 부를 때만 사용한다. 리뷰 단계는 보고만 하고, 보고서를 낸 뒤 소유자 판단이 필요 없는 지적은 바로 수정하고 재검수한다(§4.4 · §5). PR 댓글 · 머지는 하지 않는다. (EN) Pre-merge review of a PR or branch. Use only when the owner asks for it — "merge-review <PR number>", "pre-merge review", "review this PR before merging".
 argument-hint: "[PR 번호 | 브랜치 | 비우면 현재 브랜치] [재검수]"
 ---
 
@@ -38,8 +38,8 @@ argument-hint: "[PR 번호 | 브랜치 | 비우면 현재 브랜치] [재검수]
 - slug: `git -C $REPO_ROOT remote get-url origin | sed -E 's#\.git$##; s#^.*[:/]([^/:]+)/([^/]+)$#\1-\2#'`
   원격이 없으면 `git rev-parse --path-format=absolute --git-common-dir`의 상위 폴더 이름을 사용한다.
 - `~/.claude/merge-review/<slug>/profile.md`를 Read한다. `!` 주입으로 읽지 않는다. 주입이 실패하면 스킬 전체가 멈추기 때문이다.
-- 검사할 것: `profile_version: 1`인가, 아래 "프로필 칸"에 없는 칸이 있는가(있으면 경고), 경로 칸의 파일이 존재하는가, `path#절`의 절 제목이
-  `grep -nE '^#+ <절>'`로 검색되는가. 확인되지 않는 칸은 그 칸만 제외하고 진행하고, 보고서 '확인 못 한 것'에 적는다.
+- 검사할 것: `profile_version: 1`인가, 아래 "프로필 항목"에 없는 항목이 있는가(있으면 경고), 경로 항목의 파일이 존재하는가, `path#절`의 절 제목이
+  `grep -nE '^#+ <절>'`로 검색되는가. 확인되지 않는 항목은 그 항목만 제외하고 진행하고, 보고서 '확인 못 한 것'에 적는다.
 - 프로필은 수정하지 않는다. 프로필은 소유자가 작성한다. 프로필 없이 리뷰하는 방법은 §6에 있다.
 - 프로필의 `main_agent_notes`는 주 에이전트가 읽는 실행 메모다. 리뷰어에게 전달하지 않는다.
 
@@ -138,7 +138,7 @@ argument-hint: "[PR 번호 | 브랜치 | 비우면 현재 브랜치] [재검수]
 ## 권장 (n)
 ## 사소 (≤5)     — 한 줄씩
 ## 확인 필요     — PLAUSIBLE 차단 · 미검증 · 화면 확인 목록(볼 화면 · 순서)
-## 확인 결과     — 프로필 `report_columns`의 칸(없으면 확인함 / 확인 못 함). 게이트 명령 · exit 포함
+## 확인 결과     — 프로필 `report_columns`의 항목(없으면 확인함 / 확인 못 함). 게이트 명령 · exit 포함
 ## 판단하지 않은 것 — 렌즈 질문 · 레거시와 다른 점 · 게이트 완화 · 저자가 소유자 대신 정한 것
 ## 커버리지      — 바뀐 파일마다 읽은 렌즈
 ## 바로 수정할 것  — §4.4 기준에 드는 지적 id 목록(보고서를 낸 뒤 바로 수정한다)
@@ -147,10 +147,10 @@ argument-hint: "[PR 번호 | 브랜치 | 비우면 현재 브랜치] [재검수]
 ```
 - 등급은 심판의 `최종 등급`을 사용한다. 정의: **차단** = 이 diff가 동작 · 계약 · 돈 · 데이터 · 보안 · 법적 고지를 깨거나 퇴보시킴 /
   **권장** = 실제 결함이지만 영향이 작거나, 예전부터 있던 것을 이 diff가 드러냄 / **사소** = 표기 · 주석 · 취향.
-- 프로필 점검에서는 가리키는 경로가 사라졌는지, 동일한 사실이 정본에 추가되어 프로필 칸을 삭제해도 되는지, 메모리에 `owner_standards` 밖의
+- 프로필 점검에서는 가리키는 경로가 사라졌는지, 동일한 사실이 정본에 추가되어 프로필 항목을 삭제해도 되는지, 메모리에 `owner_standards` 밖의
   새 리뷰 선호(`type: feedback`) 파일이 있는지를 확인하고 이름만 적는다. 수정은 소유자가 한다.
 - 질문에 대한 짧은 OK("좋아 이대로")가 추천을 수용한다는 뜻인지 현 상태 유지인지 애매하면 **현 상태 유지**로 읽는다.
-- 소유자가 어떤 지적을 "안 고친다"고 하면 `~/.claude/merge-review/<slug>/declined.md`에 그 파일의 형식대로 한 건 추가한다(소유자 원문 + 날짜).
+- 소유자가 어떤 지적을 "수정하지 않는다"고 하면 `~/.claude/merge-review/<slug>/declined.md`에 그 파일의 형식대로 한 건 추가한다(소유자 원문 + 날짜).
 
 ### 4.4 바로 수정하기 (보고서를 낸 뒤, 묻지 않는다)
 - **바로 수정한다**: 차단 · 권장 · 사소 가운데 아래 "묻는다"에 해당하지 않는 것은 모두 수정한다. 이 diff가 들여온 것(Introduced)이고,
@@ -196,7 +196,7 @@ argument-hint: "[PR 번호 | 브랜치 | 비우면 현재 브랜치] [재검수]
 ```
 상태가 바뀔 때마다 manifest를 즉시 갱신한다(세션이 끊겨도 이어서 진행하기 위해).
 
-## 프로필 칸 (고정 — 이 밖의 칸은 경고)
+## 프로필 항목 (고정 — 이 밖의 항목은 경고)
 `profile_version` · `repo` · `canon`(`entry` · `review_items` · `by_path` · `adr_dir` · `specs_dir` · `locate`) · `local_rules` · `memory_dir` ·
 `owner_standards` · `main_agent_notes` · `legacy`(`path` · `role`) · `gates`(`source` · `allow` · `local_form` · `deny` · `stop_if_log_head`) ·
 `high_risk` · `copy`(`rules` · `references` · `client_banned` · `client_banned_source`) · `browser`(`how` · `never` · `provoke` · `evidence` ·

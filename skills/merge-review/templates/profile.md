@@ -12,12 +12,12 @@ canon:                                   # 경로와 절만 적는다. 내용은
   adr_dir: docs/adr/
   specs_dir: docs/specs/
   locate: []                             # 변경된 영역의 결정 기록 · 인계 문서를 찾는 색인 파일
-local_rules: <REPO_ROOT 밖에 있는 개인 규칙 파일의 절대경로. 없으면 이 칸을 삭제한다>
-memory_dir: <에이전트 메모리 폴더의 절대경로. 없으면 이 칸을 삭제한다>
+local_rules: <REPO_ROOT 밖에 있는 개인 규칙 파일의 절대경로. 없으면 이 항목을 삭제한다>
+memory_dir: <에이전트 메모리 폴더의 절대경로. 없으면 이 항목을 삭제한다>
 owner_standards: []                      # memory_dir 안에서 소유자의 리뷰 선호를 기록한 파일 이름
 main_agent_notes: []                     # 주 에이전트만 읽는 실행 메모(리뷰어에게 전달하지 않는다)
 legacy:
-  path: <옛 구현 저장소 경로. 없으면 legacy 칸을 삭제한다>
+  path: <옛 구현 저장소 경로. 없으면 legacy 항목을 삭제한다>
   role: behavior-only                    # 동작만 참고하고 UI는 복사하지 않는다. 차이는 질문으로 남긴다
 gates:
   source: "docs/<검증 문서>.md#<명령 표 절>"   # 명령 문자열은 실행 직전에 이 표에서 읽는다
@@ -30,7 +30,7 @@ gates:
 high_risk: []                            # 돈 · 인증 · 데이터 · 마이그레이션 · 배포 설정 경로 glob
 copy:
   rules: []                              # 문구 규칙 파일(path#절) — ko-copy 기준을 사용하면 그 rules.md 절대경로도 적는다
-  references: []                         # 동일한 순간의 레퍼런스 색인(ko-copy moments.md 등)
+  references: []                         # 동일한 상황의 레퍼런스 색인(ko-copy moments.md 등)
   client_banned: []                      # 고객 화면에 노출되면 안 되는 단어
   client_banned_source: ""
 browser:
@@ -41,7 +41,7 @@ browser:
   env_notes: []
 deploy_facts: ""
 never_read: [".env*", "*.pem", "*.key"]
-report_columns: ""                       # 보고서 '확인 결과'에 사용할 칸(정본 절). 없으면 확인함 / 확인 못 함을 사용한다
+report_columns: ""                       # 보고서 '확인 결과'에 사용할 항목(정본 절). 없으면 확인함 / 확인 못 함을 사용한다
 ---
 메모
 - 값은 경로 · 명령 형식 · 이 기기에만 있는 사실만 적는다. 규칙 문장은 저장소 정본에서 관리하고 `path#절`로 가리킨다.

@@ -7,7 +7,7 @@
   <sub>Image: <i>Tengen Toppa Gurren Lagann</i> © GAINAX · Kazuki Nakashima. 저작권은 각 권리자에게 있습니다.</sub>
 </p>
 
-Agent skills I use every day — they check what AI generates before it ships. Written in Korean.
+**한국어** · [English](README.en.md)
 
 ## 포함된 스킬
 
@@ -27,6 +27,16 @@ for s in skills/*; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ln -s "$PWD/agents/review-reader.md" ~/.claude/agents/
 ```
 에이전트 정의는 새 세션부터 적용됩니다.
+
+## 사용 방법
+
+Claude Code 세션에서 아래와 같이 요청하면 해당 스킬이 실행됩니다.
+
+| 스킬 | 요청 예시 |
+|---|---|
+| `ko-copy` | "이 화면의 문구를 검수해 줘", "카피 검토" |
+| `merge-review` | "merge-review 123", "PR 머지 전 리뷰" |
+| `adversarial-review` | "이 계획을 적대적 검토해 줘", "반론 검토" |
 
 ## 프로젝트별 설정
 
