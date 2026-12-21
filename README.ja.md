@@ -1,13 +1,22 @@
 # spiral-power
 
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/bokeeeey/spiral-power" alt="License: MIT"></a>
+  <a href="https://github.com/bokeeeey/spiral-power/stargazers"><img src="https://img.shields.io/github/stars/bokeeeey/spiral-power?style=flat" alt="GitHub stars"></a>
+  <a href="https://github.com/bokeeeey/spiral-power/commits/main"><img src="https://img.shields.io/github/last-commit/bokeeeey/spiral-power" alt="Last commit"></a>
+  <img src="https://hits.sh/github.com/bokeeeey/spiral-power.svg?label=visitors" alt="Visitors">
+</p>
+
+<p align="center">
+  <a href="README.md">🇰🇷 한국어</a> · <a href="README.en.md">🇺🇸 English</a> · <a href="README.zh-CN.md">🇨🇳 简体中文</a> · <b>🇯🇵 日本語</b>
+</p>
+
 > 私が毎日の実務で使用しているエージェントスキルです。AIが生成した成果物を、外に出す前に検収します。
 
 <p align="center">
   <img src="assets/core-drill.webp" alt="手のひらの上で光る小さなドリル" width="480"><br>
   <sub>Image: <i>Tengen Toppa Gurren Lagann</i> © GAINAX · Kazuki Nakashima. 著作権は各権利者に帰属します。</sub>
 </p>
-
-[한국어](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · **日本語**
 
 このページは2026-12-21時点の韓国語READMEを翻訳したものです。内容が異なる場合は韓国語版が正しい内容です。スキル本体は韓国語で書かれており、レポートも韓国語で出力されます。
 

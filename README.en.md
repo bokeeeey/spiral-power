@@ -1,13 +1,22 @@
 # spiral-power
 
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/bokeeeey/spiral-power" alt="License: MIT"></a>
+  <a href="https://github.com/bokeeeey/spiral-power/stargazers"><img src="https://img.shields.io/github/stars/bokeeeey/spiral-power?style=flat" alt="GitHub stars"></a>
+  <a href="https://github.com/bokeeeey/spiral-power/commits/main"><img src="https://img.shields.io/github/last-commit/bokeeeey/spiral-power" alt="Last commit"></a>
+  <img src="https://hits.sh/github.com/bokeeeey/spiral-power.svg?label=visitors" alt="Visitors">
+</p>
+
+<p align="center">
+  <a href="README.md">🇰🇷 한국어</a> · <b>🇺🇸 English</b> · <a href="README.zh-CN.md">🇨🇳 简体中文</a> · <a href="README.ja.md">🇯🇵 日本語</a>
+</p>
+
 > Agent skills I use every day at work. They check what AI generates before it ships.
 
 <p align="center">
   <img src="assets/core-drill.webp" alt="A small drill glowing on an open palm" width="480"><br>
   <sub>Image: <i>Tengen Toppa Gurren Lagann</i> © GAINAX · Kazuki Nakashima. All rights belong to their respective owners.</sub>
 </p>
-
-[한국어](README.md) · **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 This page is a translation of the Korean README as of 2026-12-21. If the two differ, the Korean version is correct. The skills themselves are written in Korean and produce their reports in Korean.
 

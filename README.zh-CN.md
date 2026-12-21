@@ -1,13 +1,22 @@
 # spiral-power
 
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/bokeeeey/spiral-power" alt="License: MIT"></a>
+  <a href="https://github.com/bokeeeey/spiral-power/stargazers"><img src="https://img.shields.io/github/stars/bokeeeey/spiral-power?style=flat" alt="GitHub stars"></a>
+  <a href="https://github.com/bokeeeey/spiral-power/commits/main"><img src="https://img.shields.io/github/last-commit/bokeeeey/spiral-power" alt="Last commit"></a>
+  <img src="https://hits.sh/github.com/bokeeeey/spiral-power.svg?label=visitors" alt="Visitors">
+</p>
+
+<p align="center">
+  <a href="README.md">🇰🇷 한국어</a> · <a href="README.en.md">🇺🇸 English</a> · <b>🇨🇳 简体中文</b> · <a href="README.ja.md">🇯🇵 日本語</a>
+</p>
+
 > 这是我每天在实际工作中使用的智能体技能。在 AI 生成的成果交付之前，先对其进行检查。
 
 <p align="center">
   <img src="assets/core-drill.webp" alt="在手掌上发光的小钻头" width="480"><br>
   <sub>Image: <i>Tengen Toppa Gurren Lagann</i> © GAINAX · Kazuki Nakashima. 著作权归各权利人所有。</sub>
 </p>
-
-[한국어](README.md) · [English](README.en.md) · **简体中文** · [日本語](README.ja.md)
 
 本页面译自 2026-12-21 的韩文 README。如果内容不一致，以韩文版为准。技能本身用韩文编写，报告也以韩文输出。
 
