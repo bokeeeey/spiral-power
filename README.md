@@ -35,7 +35,7 @@ cd spiral-power
 for s in skills/*; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ln -s "$PWD/agents/review-reader.md" ~/.claude/agents/
 ```
-에이전트 정의는 새 세션부터 적용됩니다.
+에이전트 정의는 새 세션부터 적용됩니다. `review-reader` 에이전트는 Claude Code v2.1.271 이상에서 정상적으로 동작합니다. 이전 버전에서는 프로젝트의 CLAUDE.md가 리뷰어에게 함께 전달됩니다.
 
 ## 사용 방법
 

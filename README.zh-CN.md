@@ -37,7 +37,7 @@ cd spiral-power
 for s in skills/*; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ln -s "$PWD/agents/review-reader.md" ~/.claude/agents/
 ```
-智能体定义从新的会话开始生效。
+智能体定义从新的会话开始生效。`review-reader` 智能体需要 Claude Code v2.1.271 或更高版本才能正常运行。在更早的版本中，项目的 CLAUDE.md 也会一并传给评审者。
 
 ## 使用方法
 

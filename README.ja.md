@@ -37,7 +37,7 @@ cd spiral-power
 for s in skills/*; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ln -s "$PWD/agents/review-reader.md" ~/.claude/agents/
 ```
-エージェント定義は新しいセッションから適用されます。
+エージェント定義は新しいセッションから適用されます。`review-reader`エージェントはClaude Code v2.1.271以降で正しく動作します。それより前のバージョンでは、プロジェクトのCLAUDE.mdもレビュアーに渡されます。
 
 ## 使い方
 

@@ -37,7 +37,7 @@ cd spiral-power
 for s in skills/*; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ln -s "$PWD/agents/review-reader.md" ~/.claude/agents/
 ```
-The agent definition takes effect from the next new session.
+The agent definition takes effect from the next new session. The `review-reader` agent needs Claude Code v2.1.271 or later. On earlier versions the reviewer also receives the project's CLAUDE.md.
 
 ## Usage
 
