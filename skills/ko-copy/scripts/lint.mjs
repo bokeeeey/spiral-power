@@ -124,8 +124,11 @@ function checkLines(path, numberedLines) {
   const scopes = scopesFor(path);
   if (scopes.length === 0) return;
 
+  // 마크다운은 줄 전체가 글이다. 따옴표 · 괄호가 있는 줄을 건너뛰지 않도록 줄 전체를 검사한다.
+  const isMarkdown = path.endsWith(".md");
   for (const [lineNumber, line] of numberedLines) {
-    for (const literal of literalsOf(line)) check(literal, scopes, `${path}:${lineNumber}`);
+    const texts = isMarkdown ? (HANGUL.test(line) ? [line.trim()] : []) : literalsOf(line);
+    for (const literal of texts) check(literal, scopes, `${path}:${lineNumber}`);
   }
 }
 
