@@ -7,7 +7,7 @@
   <sub>Image: <i>Tengen Toppa Gurren Lagann</i> © GAINAX · Kazuki Nakashima. All rights belong to their respective owners.</sub>
 </p>
 
-[한국어](README.md) · **English**
+[한국어](README.md) · **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 This page is a translation of the Korean README as of 2026-12-21. If the two differ, the Korean version is correct. The skills themselves are written in Korean and produce their reports in Korean.
 
